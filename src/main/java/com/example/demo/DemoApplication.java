@@ -7,6 +7,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -46,5 +47,9 @@ public class DemoApplication {
     	list.add(new Student(1, "A", 20));
     	list.add(new Student(2, "B", 21));
     	return list;
+	}
+	@GetMapping("/getstudent")
+	public String getStudents(@RequestHeader("Authorization") String authorization) {
+		return "Authorization = " + authorization;
 	}
 }
